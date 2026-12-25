@@ -1,0 +1,29 @@
+name: Build Flutter APK
+
+on:
+  push:
+    branches: [ "utama" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Buat proyek Flutter dan atur nama Roket
+        run: |
+          flutter create aplikasi_roket
+          sed -i 's/android:label="aplikasi_roket"/android:label="Roket"/g' aplikasi_roket/android/app/src/main/AndroidManifest.xml
+      - name: Build menjadi APK
+        working-directory: ./aplikasi_roket
+        run: flutter build apk --release
+      - name: Ganti nama file output
+        run: mv aplikasi_roket/build/app/outputs/flutter-apk/app-release.apk aplikasi_roket/build/app/outputs/flutter-apk/Roket.apk
+      - name: Simpan hasil APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roket-APK
+          path: aplikasi_roket/build/app/outputs/flutter-apk/Roket.apk
