@@ -1,8 +1,8 @@
-utamaa: Build Flutter APK
+name: Build Flutter APK
 
 on:
   push:
-    branches: [main" ]
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
